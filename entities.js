@@ -64,17 +64,12 @@ function loadEntityImages() {
 function drawGulosumos() {
     push();
 
-    translate(
-        gulosumosConfig.x,
-        gulosumosConfig.y
-    );
+    translate(gulosumosConfig.x, gulosumosConfig.y);
 
     rotate(radians(gulosumosConfig.direction));
 
     if (gulosumosConfig.flipY) {
-        const centerY =
-            gulosumosConfig.imageOffsetY +
-            gulosumosConfig.size / 2;
+        const centerY = gulosumosConfig.imageOffsetY + gulosumosConfig.size / 2;
 
         translate(0, centerY);
         scale(1, -1);
@@ -89,13 +84,7 @@ function drawGulosumos() {
     }
 
     imageMode(CORNER);
-    image(
-        gulosumosFrames[gulosumosCurrentFrame],
-        gulosumosConfig.imageOffsetX,
-        gulosumosConfig.imageOffsetY,
-        gulosumosConfig.size,
-        gulosumosConfig.size
-    );
+    image(gulosumosFrames[gulosumosCurrentFrame], gulosumosConfig.imageOffsetX,gulosumosConfig.imageOffsetY, gulosumosConfig.size,gulosumosConfig.size);
 
     pop();
 }
@@ -105,10 +94,7 @@ function drawCandyBucket() {
 
     translate(bucketConfig.x, bucketConfig.y);
 
-    const spriteRotation = radians(
-        bucketConfig.direction +
-        bucketConfig.spriteRotationOffset
-    );
+    const spriteRotation = radians(bucketConfig.direction + bucketConfig.spriteRotationOffset);
 
     rotate(spriteRotation);
 
@@ -121,14 +107,7 @@ function drawCandyBucket() {
     }
 
     imageMode(CENTER);
-
-    image(
-        candyBucketFrames[candyBucketCurrentFrame],
-        bucketConfig.imageOffsetX,
-        bucketConfig.imageOffsetY,
-        bucketConfig.size,
-        bucketConfig.size
-    );
+    image(candyBucketFrames[candyBucketCurrentFrame], bucketConfig.imageOffsetX,bucketConfig.imageOffsetY, bucketConfig.size,bucketConfig.size);
 
     pop();
 }
@@ -136,11 +115,7 @@ function drawCandyBucket() {
 function createGulosumosHitboxes() {
     const angle = radians(gulosumosConfig.direction);
 
-    const mouthOffset = rotateLocalPoint(
-        gulosumosConfig.mouthOffsetX,
-        gulosumosConfig.mouthOffsetY,
-        angle
-    );
+    const mouthOffset = rotateLocalPoint(gulosumosConfig.mouthOffsetX,gulosumosConfig.mouthOffsetY, angle);
 
     const mouthX = gulosumosConfig.x + mouthOffset.x;
     const mouthY = gulosumosConfig.y + mouthOffset.y;
@@ -160,11 +135,7 @@ function createGulosumosHitboxes() {
         }
     );
 
-    const bodyOffset = rotateLocalPoint(
-        gulosumosConfig.bodyOffsetX,
-        gulosumosConfig.bodyOffsetY,
-        angle
-    );
+    const bodyOffset = rotateLocalPoint(gulosumosConfig.bodyOffsetX,gulosumosConfig.bodyOffsetY, angle);
 
     const bodyX = gulosumosConfig.x + bodyOffset.x;
     const bodyY = gulosumosConfig.y + bodyOffset.y;
@@ -192,6 +163,7 @@ function drawGulosumosHitboxes() {
 
     if (gulosumosBodyHitbox) {
         push();
+
         fill(255, 0, 0, 60);
         stroke("red");
         strokeWeight(2);
@@ -201,11 +173,13 @@ function drawGulosumosHitboxes() {
             vertex(vertexPoint.x, vertexPoint.y);
         }
         endShape(CLOSE);
+
         pop();
     }
 
     if (gulosumosMouthHitbox) {
         push();
+
         fill(0, 255, 0, 60);
         stroke("lime");
         strokeWeight(2);
@@ -215,6 +189,7 @@ function drawGulosumosHitboxes() {
             vertex(vertexPoint.x, vertexPoint.y);
         }
         endShape(CLOSE);
+
         pop();
     }
 }
@@ -227,9 +202,7 @@ function eatCandy() {
 
 function rotateLocalPoint(localX, localY, angle) {
     if (gulosumosConfig.flipY) {
-        const centerY =
-            gulosumosConfig.imageOffsetY +
-            gulosumosConfig.size / 2;
+        const centerY = gulosumosConfig.imageOffsetY + gulosumosConfig.size / 2;
 
         localY = 2 * centerY - localY;
     }

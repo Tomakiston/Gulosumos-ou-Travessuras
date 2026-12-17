@@ -1,4 +1,3 @@
-
 let walls = [];
 
 let isDrawingWall = false;
@@ -10,7 +9,6 @@ const wallConfig = {
     color: "#383c43",
     previewColor: "#5d5d5d",
     maxWalls: 2,
-
     angleSnap: 15
 };
 
@@ -28,7 +26,6 @@ function startWall() {
 }
 
 function getSnappedEnd() {
-    // Posição do mouse dentro do canvas.
     const endX = constrain(mouseX, 0, width);
     const endY = constrain(mouseY, 0, height);
 
@@ -37,46 +34,27 @@ function getSnappedEnd() {
 
     let length = Math.hypot(dx, dy);
 
-    // Calcula o ângulo original.
     const angle = atan2(dy, dx);
-
-    // Converte o intervalo para radianos.
     const snap = radians(wallConfig.angleSnap);
-
-    // Encaixa no ângulo permitido mais próximo.
-    const snappedAngle =
-        Math.round(angle / snap) * snap;
+    const snappedAngle = Math.round(angle / snap) * snap;
 
     const directionX = cos(snappedAngle);
     const directionY = sin(snappedAngle);
 
-    // Limita o comprimento para que a parede
-    // não ultrapasse os limites do canvas.
     if (directionX > 0.000001) {
-        length = Math.min(
-            length,
-            (width - wallStart.x) / directionX
-        );
-    } else if (directionX < -0.000001) {
-        length = Math.min(
-            length,
-            -wallStart.x / directionX
-        );
+        length = Math.min(length, (width - wallStart.x) / directionX);
+    } 
+    else if (directionX < -0.000001) {
+        length = Math.min(length, -wallStart.x / directionX);
     }
 
     if (directionY > 0.000001) {
-        length = Math.min(
-            length,
-            (height - wallStart.y) / directionY
-        );
-    } else if (directionY < -0.000001) {
-        length = Math.min(
-            length,
-            -wallStart.y / directionY
-        );
+        length = Math.min(length, (height - wallStart.y) / directionY);
+    } 
+    else if (directionY < -0.000001) {
+        length = Math.min(length, -wallStart.y / directionY);
     }
 
-    // Calcula a nova posição final.
     return {
         x: wallStart.x + directionX * length,
         y: wallStart.y + directionY * length
@@ -90,12 +68,7 @@ function finishWall() {
 
     const end = getSnappedEnd();
 
-    createWall(
-        wallStart.x,
-        wallStart.y,
-        end.x,
-        end.y
-    );
+    createWall(wallStart.x,wallStart.y, end.x,end.y);
 
     isDrawingWall = false;
     wallStart = null;
@@ -117,7 +90,6 @@ function createWall(x1, y1, x2, y2) {
 
     const angle = atan2(y2 - y1, x2 - x1);
 
-    // Raio das extremidades arredondadas.
     const radius = Math.min(
         wallConfig.thickness / 2,
         length / 2
@@ -132,7 +104,6 @@ function createWall(x1, y1, x2, y2) {
             isStatic: true,
             angle: angle,
             label: "wall",
-
             chamfer: {
                 radius: radius,
                 quality: 8
@@ -176,24 +147,13 @@ function drawWallPreview() {
 
     const end = getSnappedEnd();
 
-    const length = dist(
-        wallStart.x,
-        wallStart.y,
-        end.x,
-        end.y
-    );
+    const length = dist(wallStart.x,wallStart.y, end.x,end.y);
 
-    const angle = atan2(
-        end.y - wallStart.y,
-        end.x - wallStart.x
-    );
+    const angle = atan2(end.y - wallStart.y, end.x - wallStart.x);
 
     push();
 
-    translate(
-        (wallStart.x + end.x) / 2,
-        (wallStart.y + end.y) / 2
-    );
+    translate((wallStart.x + end.x) / 2, (wallStart.y + end.y) / 2);
 
     rotate(angle);
 

@@ -1,4 +1,3 @@
-
 const Engine = Matter.Engine;
 const World = Matter.World;
 const Bodies = Matter.Bodies;
@@ -32,11 +31,11 @@ function setup() {
 function draw() {
     if (gameState === "menu") {
         drawMenu();
-
-    } else if (gameState === "playing") {
+    } 
+    else if (gameState === "playing") {
         drawGame();
-
-    } else if (gameState === "levelCompleted") {
+    } 
+    else if (gameState === "levelCompleted") {
         renderGame();
         drawLevelCompleted();
     }
@@ -48,9 +47,7 @@ function drawGame() {
     Engine.update(engine);
 
     updateCandies();
-
     renderGame();
-
     checkLevelCompletion();
 }
 
