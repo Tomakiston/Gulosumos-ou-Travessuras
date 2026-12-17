@@ -7,7 +7,7 @@ let gulosumosEatingTimer = 0;
 let gulosumosMouthHitbox = null;
 let gulosumosBodyHitbox = null;
 
-let showGulosumosHitboxes = true;
+let showGulosumosHitboxes = false;
 
 let candyBucketFrames = [];
 let candyBucketCurrentFrame = 0;

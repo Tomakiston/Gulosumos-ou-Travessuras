@@ -67,8 +67,6 @@ function drawLevelCompleted() {
     rect(0, 0, width, height);
 
     fill("#39204f");
-    stroke("#75449b");
-    strokeWeight(4);
     rect(60, 200, 500, 280, 20);
 
     noStroke();
